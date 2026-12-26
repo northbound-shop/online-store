@@ -10,7 +10,7 @@ const swatches = ["#5b6b4a", "#d8c7a6", "#2d3142"];
 
 export function ProductPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
-  const [color, setColor] = useState(0);
+  const [color, setColor] = useStoredNumber("color");
   const [count, setCount] = useStoredNumber("cart-count");
   const [toast, setToast] = useState(false);
 
@@ -45,7 +45,7 @@ export function ProductPage({ lang }: { lang: Lang }) {
 
       <main className="mx-auto grid max-w-6xl gap-8 px-4 py-6 sm:grid-cols-2 sm:gap-12 sm:px-6 sm:py-12">
         <div className="flex aspect-square items-center justify-center rounded-3xl bg-stone-200/70">
-          <Backpack fill={swatches[color]} />
+          <Backpack fill={swatches[color] ?? swatches[0]} />
         </div>
 
         <div>
