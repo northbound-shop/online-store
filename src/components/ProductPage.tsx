@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { copy, type Lang } from "@/lib/copy";
+import { useStoredNumber } from "@/lib/useStoredNumber";
 import { ChatWidget } from "./ChatWidget";
 import { PurchaseBar } from "./PurchaseBar";
 
@@ -10,11 +11,11 @@ const swatches = ["#5b6b4a", "#d8c7a6", "#2d3142"];
 export function ProductPage({ lang }: { lang: Lang }) {
   const t = copy[lang];
   const [color, setColor] = useState(0);
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useStoredNumber("cart-count");
   const [toast, setToast] = useState(false);
 
   function add() {
-    setCount((c) => c + 1);
+    setCount(count + 1);
     setToast(true);
     setTimeout(() => setToast(false), 1800);
   }
